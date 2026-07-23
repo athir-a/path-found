@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Path Found | Explore Paths</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        safelist: [
+          'text-emerald-400',
+          'text-yellow-400',
+          'text-red-400',
+          'bg-emerald-500/10',
+          'bg-yellow-500/10',
+          'bg-red-500/10',
+          'border-emerald-500/20',
+          'border-yellow-500/20',
+          'border-red-500/20'
+        ]
+      }
+    </script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
@@ -63,6 +78,10 @@
         background: #334155;
         border-radius: 10px;
       }
+
+      .mobile-nav-link.active {
+        color: #818cf8;
+      }
     </style>
   </head>
   <body class="flex min-h-screen overflow-hidden">
@@ -76,32 +95,69 @@
         >
           <i data-lucide="map-pin" class="text-white w-5 h-5"></i>
         </div>
-        <span class="text-xl font-bold text-white tracking-tight"
+        <span class="text-xl font-bold tracking-tight text-white"
           >Path Found</span
         >
       </div>
 
       <nav class="space-y-2 flex-1">
         <a
-          href="index.html"
-          class="flex items-center gap-3 p-3 text-slate-400 hover:bg-slate-800/50 rounded-xl transition-all"
+          href="index.html?view=dashboard"
+          class="w-full flex items-center gap-3 p-3 text-slate-400 hover:bg-slate-800/50 rounded-xl transition-all"
         >
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
           <span class="font-medium">Dashboard</span>
         </a>
         <a
+          href="index.html?view=skills"
+          class="w-full flex items-center gap-3 p-3 text-slate-400 hover:bg-slate-800/50 rounded-xl transition-all"
+        >
+          <i data-lucide="award" class="w-5 h-5"></i>
+          <span class="font-medium">My Skills</span>
+        </a>
+        <a
           href="explore.html"
-          class="nav-link active flex items-center gap-3 p-3 rounded-xl transition-all"
+          class="nav-link active w-full flex items-center gap-3 p-3 rounded-xl transition-all"
+        >
+          <i data-lucide="milestone" class="w-5 h-5"></i>
+          <span class="font-medium">Roadmaps</span>
+        </a>
+        <a
+          href="explore.html"
+          class="nav-link active w-full flex items-center gap-3 p-3 rounded-xl transition-all"
         >
           <i data-lucide="compass" class="w-5 h-5"></i>
-          <span class="font-medium">Explore Page</span>
+          <span class="font-medium">Explore</span>
         </a>
       </nav>
+
+      <div class="mt-auto pt-6 border-t border-slate-800/50">
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-900/50">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 p-0.5"
+          >
+            <div
+              class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden"
+            >
+              <img
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+                alt="avatar"
+              />
+            </div>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-sm font-semibold text-white truncate">Alex Rivera</p>
+            <p class="text-[10px] text-slate-500 uppercase font-bold">
+              Lvl 14 Dev
+            </p>
+          </div>
+        </div>
+      </div>
     </aside>
 
     <!-- Main Viewport -->
     <div
-      class="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_50%_0%,_#1e1b4b_0%,_#020617_60%)]"
+      class="flex-1 overflow-y-auto pb-20 md:pb-0 bg-[radial-gradient(circle_at_50%_0%,_#1e1b4b_0%,_#020617_60%)]"
     >
       <main class="max-w-7xl mx-auto px-6 py-10 md:py-16">
         <!-- Header Section -->
@@ -313,9 +369,10 @@
         const filtered = ALL_SKILLS.filter((s) => {
           const matchesCat =
             currentCategory === "all" || s.category === currentCategory;
-          const matchesSearch = s.title
-            .toLowerCase()
-            .includes(searchQuery.toLowerCase());
+          const q = searchQuery.toLowerCase();
+          const matchesSearch = s.title.toLowerCase().includes(q) ||
+                                s.tags.some(t => t.toLowerCase().includes(q)) ||
+                                s.category.toLowerCase().includes(q);
           return matchesCat && matchesSearch;
         });
 
@@ -456,11 +513,38 @@
           renderSkills();
         });
       });
+    </script>
 
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-card border-t border-slate-800/80 px-6 py-2 flex justify-around items-center rounded-t-2xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+      <a href="index.html?view=dashboard" class="mobile-nav-link flex flex-col items-center gap-1 py-1 text-slate-400">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Dashboard</span>
+      </a>
+      <a href="index.html?view=skills" class="mobile-nav-link flex flex-col items-center gap-1 py-1 text-slate-400">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Skills</span>
+      </a>
+      <a href="explore.html" class="mobile-nav-link flex flex-col items-center gap-1 py-1 text-slate-400 active">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Explore</span>
+      </a>
+    </nav>
+
+    <script>
       // Initialize
       window.onload = () => {
         renderSkills();
         lucide.createIcons();
+
+        // Parse skill query parameter to auto-highlight/expand
+        const urlParams = new URLSearchParams(window.location.search);
+        const skillId = urlParams.get("skill");
+        if (skillId) {
+          setTimeout(() => {
+            handleSkillClick(skillId);
+          }, 100);
+        }
       };
     </script>
   </body>
